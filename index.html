@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Senderismo y Trekking en Cantabria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #0A9396, #005F73);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="text-center p-8 md:p-12 bg-white shadow-sm">
+        <h1 class="text-4xl md:text-6xl font-black gradient-text">Guía Visual de Senderismo en Cantabria</h1>
+        <p class="mt-4 text-lg md:text-xl text-gray-600">Del oleaje del Cantábrico a las cumbres de los Picos de Europa.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="classification" class="mb-12">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-[#005F73] mb-4">Clasificando tu Aventura</h2>
+                <p class="text-gray-600 mb-8">
+                    Cantabria ofrece rutas para cada nivel. La dificultad se mide principalmente por la distancia y el desnivel acumulado. Comprender esta clasificación es el primer paso para una experiencia segura y disfrutable.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-[#94D2BD]">
+                    <h3 class="text-2xl font-bold text-[#0A9396] mb-2">Pasear</h3>
+                    <p class="font-semibold text-gray-700">Dificultad Baja</p>
+                    <p class="text-gray-500 mt-2">Menos de <strong>7 km</strong></p>
+                    <p class="text-gray-500">Desnivel inferior a <strong>200 m</strong></p>
+                    <p class="mt-4 text-sm">Ideal para familias y disfrutar del paisaje sin gran esfuerzo.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-[#EE9B00]">
+                    <h3 class="text-2xl font-bold text-[#CA6702] mb-2">Senderismo</h3>
+                    <p class="font-semibold text-gray-700">Dificultad Media</p>
+                    <p class="text-gray-500 mt-2">Entre <strong>7 y 15 km</strong></p>
+                    <p class="text-gray-500">Desniveles moderados</p>
+                    <p class="mt-4 text-sm">Requiere esfuerzo continuo y una buena condición física.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-[#AE2012]">
+                    <h3 class="text-2xl font-bold text-[#9B2226] mb-2">Trekking</h3>
+                    <p class="font-semibold text-gray-700">Dificultad Alta</p>
+                    <p class="text-gray-500 mt-2">Más de <strong>10 km</strong></p>
+                    <p class="text-gray-500">Desnivel superior a <strong>500 m</strong></p>
+                    <p class="mt-4 text-sm">Exige preparación, equipo adecuado y experiencia en montaña.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="coastal-routes" class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                 <h2 class="text-3xl font-bold text-center text-[#005F73] mb-2">Paseos por la Costa y Valles Interiores</h2>
+                 <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Las rutas de baja dificultad son perfectas para iniciarse. Combinan distancias cortas y desniveles mínimos, ofreciendo paisajes espectaculares sin un gran desgaste físico. Desde acantilados a cascadas escondidas, estas rutas muestran la cara más amable y accesible de Cantabria.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#0A9396] mb-4">Comparativa de Rutas Fáciles</h3>
+                        <p class="text-gray-600 mb-4">
+                            Este gráfico compara tres rutas emblemáticas de baja dificultad. Se puede observar cómo sus distancias y, sobre todo, sus desniveles, se ajustan perfectamente a la categoría de "Pasear". Son opciones seguras y recomendadas para un público muy amplio.
+                        </p>
+                         <div class="bg-blue-50 border-l-4 border-[#0A9396] p-4 rounded-r-lg">
+                            <h4 class="font-bold text-[#005F73]">Dato Geológico</h4>
+                            <p class="text-sm text-gray-700">La <span class="font-semibold">Costa Quebrada</span>, con sus 20 km de litoral, es un paraje geológico de relevancia mundial, candidato a Geoparque de la UNESCO. Ofrece múltiples paseos cortos y accesibles.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="easyRoutesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="moderate-routes" class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#CA6702] mb-2">El Desafío Intermedio</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Las rutas moderadas suponen un paso más. Aunque la distancia puede ser similar a la de un paseo largo, la dificultad reside en otros factores como un desnivel concentrado o un terreno más exigente. Son el puente entre el paseo y la alta montaña.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                     <div class="text-center bg-gray-50 rounded-lg p-8">
+                         <h3 class="text-2xl font-bold text-[#CA6702] mb-2">Faro del Caballo</h3>
+                         <p class="text-9xl font-black text-[#EE9B00]">763</p>
+                         <p class="text-2xl font-bold text-gray-700">Escalones</p>
+                         <p class="mt-4 text-gray-600">La dificultad de esta ruta de 7.5 km no está en la distancia, sino en el <span class="font-semibold">descenso y ascenso de sus 763 escalones</span>. Un desafío físico intenso y concentrado que la clasifica como moderada y no apta para todos.</p>
+                     </div>
+                      <div class="text-center bg-gray-50 rounded-lg p-8">
+                         <h3 class="text-2xl font-bold text-[#0A9396] mb-2">Puentes de Ucieda</h3>
+                          <p class="text-6xl font-black text-[#0A9396]">14.5<span class="text-3xl">km</span></p>
+                         <p class="text-2xl font-bold text-gray-700">Recorrido Circular</p>
+                         <p class="mt-4 text-gray-600">Una ruta más larga que se adentra en el corazón del <span class="font-semibold">Bosque de Saja</span>. Su dificultad moderada viene de la distancia y el tiempo requerido, un esfuerzo continuo a través de un paisaje boscoso espectacular.</p>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="high-routes" class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                 <h2 class="text-3xl font-bold text-center text-[#9B2226] mb-2">Aventura en las Alturas: Picos de Europa</h2>
+                 <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">El trekking de alta exigencia en Picos de Europa es para montañeros preparados. Estas rutas combinan largas distancias con desniveles que superan los 700 metros, a menudo en terreno rocoso y expuesto. La planificación y el respeto a la montaña son cruciales.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container">
+                        <canvas id="highRoutesChart"></canvas>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-semibold text-[#AE2012] mb-4">Relación Distancia vs. Desnivel</h3>
+                        <p class="text-gray-600 mb-4">
+                            Este gráfico de dispersión visualiza la exigencia de las rutas de alta montaña. Cada punto representa una ruta, mostrando su dureza en función de la distancia y el desnivel positivo. Rutas como el ascenso al <span class="font-semibold">Refugio de Urriellu</span> destacan por su enorme ganancia de altitud en una distancia relativamente corta, lo que indica una pendiente muy pronunciada y sostenida.
+                        </p>
+                         <div class="bg-red-50 border-l-4 border-[#AE2012] p-4 rounded-r-lg">
+                            <h4 class="font-bold text-[#9B2226]">¡Atención al Vértigo!</h4>
+                            <p class="text-sm text-gray-700">La ruta de <span class="font-semibold">Tresviso desde Urdón</span> tiene tramos muy expuestos y no es recomendable para personas con vértigo. La seguridad es siempre la prioridad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-6 bg-white border-t mt-8">
+        <p class="text-gray-600">Infografía creada para explorar la riqueza natural de Cantabria.</p>
+        <p class="text-sm text-gray-400 mt-2">Datos extraídos de la Guía Integral de Senderismo y Trekking en Cantabria.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const FONT_COLOR = '#374151';
+            const GRID_COLOR = '#e5e7eb';
+
+            const wrapLabel = (label, maxLength = 16) => {
+                if (typeof label !== 'string' || label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                }
+                lines.push(currentLine.trim());
+                return lines.filter(line => line);
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: FONT_COLOR,
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        },
+                        titleFont: { family: "'Inter', sans-serif" },
+                        bodyFont: { family: "'Inter', sans-serif" }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { 
+                            color: FONT_COLOR,
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        },
+                        grid: { color: GRID_COLOR }
+                    },
+                    y: {
+                        ticks: {
+                            color: FONT_COLOR,
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        },
+                        grid: { color: GRID_COLOR }
+                    }
+                }
+            };
+            
+            const easyRoutesCtx = document.getElementById('easyRoutesChart').getContext('2d');
+            const easyRouteLabels = ['Churrón de Borleña', 'Cascadas de Lamiña', 'Senda Costera Prellezo'].map(label => wrapLabel(label));
+            new Chart(easyRoutesCtx, {
+                type: 'bar',
+                data: {
+                    labels: easyRouteLabels,
+                    datasets: [
+                        {
+                            label: 'Distancia (km)',
+                            data: [5, 7, 6.6],
+                            backgroundColor: '#94D2BD',
+                            borderColor: '#0A9396',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Desnivel (m)',
+                            data: [70, 100, 50],
+                            backgroundColor: '#E9D8A6',
+                            borderColor: '#EE9B00',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: { ...commonOptions, indexAxis: 'y' }
+            });
+
+            const highRoutesCtx = document.getElementById('highRoutesChart').getContext('2d');
+            const highRouteLabels = ['Refugio de Urriellu', 'Tresviso desde Urdón', 'Fuente Dé - Áliva'].map(label => wrapLabel(label));
+            new Chart(highRoutesCtx, {
+                type: 'scatter',
+                data: {
+                    labels: highRouteLabels, 
+                    datasets: [{
+                        label: 'Rutas de Alta Exigencia',
+                        data: [
+                            { x: 12, y: 1070 },
+                            { x: 11.6, y: 780 },
+                            { x: 13.8, y: 150 } 
+                        ],
+                        backgroundColor: '#AE2012',
+                        pointRadius: 8,
+                        pointHoverRadius: 12
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        x: {
+                           ...commonOptions.scales.x,
+                            title: {
+                                display: true,
+                                text: 'Distancia (km)',
+                                color: FONT_COLOR
+                            }
+                        },
+                        y: {
+                            ...commonOptions.scales.y,
+                            title: {
+                                display: true,
+                                text: 'Desnivel Positivo (m)',
+                                color: FONT_COLOR
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...commonOptions.plugins,
+                         tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback,
+                                label: function(context) {
+                                    const label = context.chart.data.labels[context.dataIndex] || '';
+                                    const point = context.raw;
+                                    return `${Array.isArray(label) ? label.join(' '): label}: ${point.x} km, ${point.y} m`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
